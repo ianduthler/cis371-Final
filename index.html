@@ -298,8 +298,7 @@
           course: form.value.course || "",
           due: form.value.due || "",
           status: form.value.status,
-          ownerId: user.value.uid,
-          updatedAt: serverTimestamp()
+          ownerId: user.value.uid
         };
         if (editingId.value) {
           await updateDoc(doc(db, "assignments", editingId.value), data);
