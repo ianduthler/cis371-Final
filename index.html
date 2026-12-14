@@ -6,10 +6,13 @@
   <title>Assignment Tracker</title>
   <link href="https://cdn.jsdelivr.net/npm/vuetify@3.6.14/dist/vuetify.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" rel="stylesheet">
+  <!-- -- Start AI Code -- -->
+  <!-- # AI-generated code -->
   <style>
     body { background: #f5f5f5; margin: 0; }
     .v-main { padding-left: 16px; padding-right: 16px; }
   </style>
+  <!-- -- End AI Code -- -->
 </head>
 <body>
 <div id="app">
@@ -37,9 +40,12 @@
             <v-btn block color="primary" :loading="busy" @click="submitAuth">
               {{ isSignup ? 'Sign up' : 'Log in' }}
             </v-btn>
+            <!-- -- Start AI Code -- -->
+            <!-- # AI-generated code -->
             <v-btn block variant="text" class="mt-2" @click="isSignup = !isSignup">
               {{ isSignup ? 'Already have an account? Log in' : 'New here? Sign up' }}
             </v-btn>
+            <!-- -- End AI Code -- -->
           </v-card-text>
         </v-card>
       </v-container>
@@ -50,7 +56,10 @@
           <!-- Private data: my assignments -->
           <v-col cols="12" md="8">
             <v-card class="mb-4">
+              <!-- -- Start AI Code -- -->
+              <!-- # AI-generated code -->
               <v-card-title class="text-h6">{{ editingId ? 'Edit assignment' : 'Add assignment' }}</v-card-title>
+              <!-- -- End AI Code -- -->
               <v-card-text>
                 <v-row dense>
                   <v-col cols="12" sm="6">
@@ -67,10 +76,13 @@
                     <v-select v-model="form.status" :items="statuses" label="Status" density="compact"></v-select>
                   </v-col>
                 </v-row>
+                <!-- -- Start AI Code -- -->
+                <!-- # AI-generated code -->
                 <v-btn color="primary" :disabled="!form.name" @click="saveAssignment">
                   {{ editingId ? 'Save changes' : 'Add' }}
                 </v-btn>
                 <v-btn v-if="editingId" variant="text" class="ml-2" @click="resetForm">Cancel</v-btn>
+                <!-- -- End AI Code -- -->
               </v-card-text>
             </v-card>
 
@@ -78,8 +90,11 @@
               <v-card-title class="d-flex align-center">
                 <span class="text-h6">My assignments</span>
                 <v-spacer></v-spacer>
+                <!-- -- Start AI Code -- -->
+                <!-- # AI-generated code -->
                 <v-checkbox v-model="showCompleted" label="Show finished" density="compact"
                             hide-details></v-checkbox>
+                <!-- -- End AI Code -- -->
               </v-card-title>
               <v-list lines="two">
                 <v-list-item v-if="!visibleAssignments.length"
@@ -89,10 +104,13 @@
                              :title="a.name"
                              :subtitle="`${a.course || 'No course'} · due ${a.due || 'no date'}`">
                   <template #prepend>
+                    <!-- -- Start AI Code -- -->
+                    <!-- # AI-generated code -->
                     <v-btn icon variant="text" size="small" :color="isDone(a) ? 'success' : ''"
                            @click="toggleDone(a)">
                       <v-icon>{{ isDone(a) ? 'mdi-check-circle' : 'mdi-circle-outline' }}</v-icon>
                     </v-btn>
+                    <!-- -- End AI Code -- -->
                   </template>
                   <template #append>
                     <v-chip size="small" class="mr-2">{{ a.status }}</v-chip>
@@ -113,10 +131,13 @@
             <v-card class="mb-4">
               <v-card-title class="text-h6">Import from Blackboard</v-card-title>
               <v-card-text>
+                <!-- -- Start AI Code -- -->
+                <!-- # AI-generated code -->
                 <v-file-input accept=".json" label="blackboard_data.json" density="compact"
                               prepend-icon="mdi-upload"
                               @update:model-value="v => importJson(Array.isArray(v) ? v[0] : v)"></v-file-input>
                 <div v-if="importMsg" class="text-body-2">{{ importMsg }}</div>
+                <!-- -- End AI Code -- -->
               </v-card-text>
             </v-card>
 
@@ -135,16 +156,20 @@
   </v-app>
 </div>
 
+<!-- Libraries (Vue and Vuetify) -->
+<script src="https://cdn.jsdelivr.net/npm/vue@3.4.38/dist/vue.global.prod.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vuetify@3.6.14/dist/vuetify.min.js"></script>
 <script type="module">
-  import { initializeApp } from "https://cdn.jsdelivr.net/npm/firebase@10.12.2/app/+esm";
+  // Firebase modules (same style as the lectures)
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
     getAuth, onAuthStateChanged, signInWithEmailAndPassword,
     createUserWithEmailAndPassword, signOut
-  } from "https://cdn.jsdelivr.net/npm/firebase@10.12.2/auth/+esm";
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
     getFirestore, collection, query, where, onSnapshot, addDoc,
     updateDoc, deleteDoc, doc, serverTimestamp
-  } from "https://cdn.jsdelivr.net/npm/firebase@10.12.2/firestore/+esm";
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   // Paste the config from Firebase console > Project settings > Your apps.
   const firebaseConfig = {
@@ -161,6 +186,8 @@
   const db = getFirestore(fbApp);
 
   const { createApp, ref, computed } = Vue;
+  // -- Start AI Code --
+  // # AI-generated code
   const vuetify = Vuetify.createVuetify();
 
   const STATUSES = ["Not started", "In progress", "Submitted", "Graded"];
@@ -179,6 +206,7 @@
     if (s === "Draft saved") return "In progress";
     return "Not started";
   }
+  // -- End AI Code --
 
   createApp({
     setup() {
@@ -192,15 +220,21 @@
 
       const assignments = ref([]);   // private to the logged-in user
       const courses = ref([]);       // shared with every signed-in user
+      // -- Start AI Code --
+      // # AI-generated code
       const showCompleted = ref(false);
       const form = ref(emptyForm());
       const editingId = ref(null);
       const importMsg = ref("");
+      // -- End AI Code --
       const statuses = STATUSES;
 
+      // -- Start AI Code --
+      // # AI-generated code
       function emptyForm() {
         return { name: "", course: null, due: "", status: "Not started" };
       }
+      // -- End AI Code --
 
       let unsubAssignments = null;
       let unsubCourses = null;
@@ -214,8 +248,9 @@
         if (u) {
           unsubAssignments = onSnapshot(
             query(collection(db, "assignments"), where("ownerId", "==", u.uid)),
-            (snap) => { assignments.value = snap.docs.map((d) => ({ id: d.id, ...d.data() })); }
-          );
+            (snap) => {
+              assignments.value = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            });
           unsubCourses = onSnapshot(collection(db, "courses"), (snap) => {
             courses.value = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
           });
@@ -227,12 +262,17 @@
 
       const courseNames = computed(() => courses.value.map((c) => c.name));
 
+      // -- Start AI Code --
+      // # AI-generated code
       const visibleAssignments = computed(() =>
         assignments.value
           .filter((a) => showCompleted.value || !isDone(a))
           .sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"))
       );
+      // -- End AI Code --
 
+      // -- Start AI Code --
+      // # AI-generated code
       async function submitAuth() {
         authError.value = "";
         busy.value = true;
@@ -248,6 +288,7 @@
         }
         busy.value = false;
       }
+      // -- End AI Code --
 
       function logout() { signOut(auth); }
 
@@ -268,6 +309,8 @@
         resetForm();
       }
 
+      // -- Start AI Code --
+      // # AI-generated code
       function editAssignment(a) {
         editingId.value = a.id;
         form.value = { name: a.name, course: a.course || null, due: a.due || "", status: a.status };
@@ -283,11 +326,14 @@
           status: isDone(a) ? "In progress" : "Submitted"
         });
       }
+      // -- End AI Code --
 
       async function removeAssignment(a) {
         await deleteDoc(doc(db, "assignments", a.id));
       }
 
+      // -- Start AI Code --
+      // # AI-generated code
       // Reads the blackboard_data.json the Python script creates
       async function importJson(file) {
         if (!file) return;
@@ -312,6 +358,7 @@
         }
         importMsg.value = `Imported ${added} new assignment(s).`;
       }
+      // -- End AI Code --
 
       return {
         user, authReady, isSignup, email, password, authError, busy,
