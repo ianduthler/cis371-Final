@@ -5,162 +5,89 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Assignment Tracker</title>
   <link href="https://cdn.jsdelivr.net/npm/vuetify@3.6.14/dist/vuetify.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" rel="stylesheet">
-  <!-- -- Start AI Code -- -->
-  <!-- # AI-generated code -->
-  <style>
-    body { background: #f5f5f5; margin: 0; }
-    .v-main { padding-left: 16px; padding-right: 16px; }
-  </style>
-  <!-- -- End AI Code -- -->
 </head>
 <body>
 <div id="app">
   <v-app>
-    <v-app-bar color="primary" density="comfortable">
+    <v-app-bar color="primary">
       <v-app-bar-title>Assignment Tracker</v-app-bar-title>
-      <v-btn v-if="user" variant="text" prepend-icon="mdi-logout" @click="logout">Log out</v-btn>
+      <v-btn v-if="user" @click="logout">Log out</v-btn>
     </v-app-bar>
 
     <v-main>
-      <!-- Waiting for Firebase to tell us whether someone is logged in -->
-      <v-container v-if="!authReady" class="text-center mt-10">
-        <v-progress-circular indeterminate color="primary"></v-progress-circular>
-      </v-container>
+      <v-container>
+        <div v-if="!authReady">Loading...</div>
 
-      <!-- Login / sign up -->
-      <v-container v-else-if="!user" max-width="420" class="mt-8">
-        <v-card class="pa-4">
-          <v-card-title class="text-h6">{{ isSignup ? 'Create account' : 'Log in' }}</v-card-title>
-          <v-card-text>
-            <v-text-field v-model="email" label="Email" type="email"></v-text-field>
-            <v-text-field v-model="password" label="Password" type="password"
-                          @keyup.enter="submitAuth"></v-text-field>
-            <v-alert v-if="authError" type="error" density="compact" class="mb-3">{{ authError }}</v-alert>
-            <v-btn block color="primary" :loading="busy" @click="submitAuth">
-              {{ isSignup ? 'Sign up' : 'Log in' }}
-            </v-btn>
-            <!-- -- Start AI Code -- -->
-            <!-- # AI-generated code -->
-            <v-btn block variant="text" class="mt-2" @click="isSignup = !isSignup">
-              {{ isSignup ? 'Already have an account? Log in' : 'New here? Sign up' }}
-            </v-btn>
-            <!-- -- End AI Code -- -->
-          </v-card-text>
-        </v-card>
-      </v-container>
+        <!-- Log in / sign up -->
+        <div v-else-if="!user">
+          <h2>{{ isSignup ? 'Create account' : 'Log in' }}</h2>
+          <v-text-field v-model="email" label="Email" type="email"></v-text-field>
+          <v-text-field v-model="password" label="Password" type="password"
+                        @keyup.enter="submitAuth"></v-text-field>
+          <p v-if="authError" style="color: red">{{ authError }}</p>
+          <v-btn color="primary" :loading="busy" @click="submitAuth">
+            {{ isSignup ? 'Sign up' : 'Log in' }}
+          </v-btn>
+          <!-- -- Start AI Code -- -->
+          <!-- # AI-generated code -->
+          <v-btn variant="text" @click="isSignup = !isSignup">
+            {{ isSignup ? 'Log in instead' : 'Sign up instead' }}
+          </v-btn>
+          <!-- -- End AI Code -- -->
+        </div>
 
-      <!-- Logged-in dashboard -->
-      <v-container v-else>
-        <v-row>
-          <!-- Private data: my assignments -->
-          <v-col cols="12" md="8">
-            <v-card class="mb-4">
-              <!-- -- Start AI Code -- -->
-              <!-- # AI-generated code -->
-              <v-card-title class="text-h6">{{ editingId ? 'Edit assignment' : 'Add assignment' }}</v-card-title>
-              <!-- -- End AI Code -- -->
-              <v-card-text>
-                <v-row dense>
-                  <v-col cols="12" sm="6">
-                    <v-text-field v-model="form.name" label="Assignment name" density="compact"></v-text-field>
-                  </v-col>
-                  <v-col cols="12" sm="6">
-                    <v-select v-model="form.course" :items="courseNames" label="Course"
-                              density="compact" clearable></v-select>
-                  </v-col>
-                  <v-col cols="12" sm="6">
-                    <v-text-field v-model="form.due" label="Due date" type="date" density="compact"></v-text-field>
-                  </v-col>
-                  <v-col cols="12" sm="6">
-                    <v-select v-model="form.status" :items="statuses" label="Status" density="compact"></v-select>
-                  </v-col>
-                </v-row>
-                <!-- -- Start AI Code -- -->
-                <!-- # AI-generated code -->
-                <v-btn color="primary" :disabled="!form.name" @click="saveAssignment">
-                  {{ editingId ? 'Save changes' : 'Add' }}
-                </v-btn>
-                <v-btn v-if="editingId" variant="text" class="ml-2" @click="resetForm">Cancel</v-btn>
-                <!-- -- End AI Code -- -->
-              </v-card-text>
-            </v-card>
+        <!-- Dashboard -->
+        <div v-else>
+          <h2>Add or edit assignment</h2>
+          <v-text-field v-model="form.name" label="Assignment name"></v-text-field>
+          <v-select v-model="form.course" :items="courseNames" label="Course" clearable></v-select>
+          <v-text-field v-model="form.due" label="Due date" type="date"></v-text-field>
+          <v-select v-model="form.status" :items="statuses" label="Status"></v-select>
+          <v-btn color="primary" :disabled="!form.name" @click="saveAssignment">
+            {{ editingId ? 'Save changes' : 'Add' }}
+          </v-btn>
+          <!-- -- Start AI Code -- -->
+          <!-- # AI-generated code -->
+          <v-btn v-if="editingId" variant="text" @click="resetForm">Cancel</v-btn>
+          <!-- -- End AI Code -- -->
 
-            <v-card>
-              <v-card-title class="d-flex align-center">
-                <span class="text-h6">My assignments</span>
-                <v-spacer></v-spacer>
-                <!-- -- Start AI Code -- -->
-                <!-- # AI-generated code -->
-                <v-checkbox v-model="showCompleted" label="Show finished" density="compact"
-                            hide-details></v-checkbox>
-                <!-- -- End AI Code -- -->
-              </v-card-title>
-              <v-list lines="two">
-                <v-list-item v-if="!visibleAssignments.length"
-                             title="Nothing here yet"
-                             subtitle="Add one above, or import your Blackboard JSON."></v-list-item>
-                <v-list-item v-for="a in visibleAssignments" :key="a.id"
-                             :title="a.name"
-                             :subtitle="`${a.course || 'No course'} · due ${a.due || 'no date'}`">
-                  <template #prepend>
-                    <!-- -- Start AI Code -- -->
-                    <!-- # AI-generated code -->
-                    <v-btn icon variant="text" size="small" :color="isDone(a) ? 'success' : ''"
-                           @click="toggleDone(a)">
-                      <v-icon>{{ isDone(a) ? 'mdi-check-circle' : 'mdi-circle-outline' }}</v-icon>
-                    </v-btn>
-                    <!-- -- End AI Code -- -->
-                  </template>
-                  <template #append>
-                    <v-chip size="small" class="mr-2">{{ a.status }}</v-chip>
-                    <v-btn icon variant="text" size="small" @click="editAssignment(a)">
-                      <v-icon>mdi-pencil</v-icon>
-                    </v-btn>
-                    <v-btn icon variant="text" size="small" color="error" @click="removeAssignment(a)">
-                      <v-icon>mdi-delete</v-icon>
-                    </v-btn>
-                  </template>
-                </v-list-item>
-              </v-list>
-            </v-card>
-          </v-col>
+          <h2>My assignments</h2>
+          <p v-if="!assignments.length">No assignments yet.</p>
+          <v-list>
+            <v-list-item v-for="a in assignments" :key="a.id"
+                         :title="a.name"
+                         :subtitle="`${a.course || ''} · due ${a.due || 'none'} · ${a.status}`">
+              <template #append>
+                <v-btn variant="text" size="small" @click="editAssignment(a)">Edit</v-btn>
+                <v-btn variant="text" size="small" color="error" @click="removeAssignment(a)">Delete</v-btn>
+              </template>
+            </v-list-item>
+          </v-list>
 
-          <!-- Right column: import + shared data -->
-          <v-col cols="12" md="4">
-            <v-card class="mb-4">
-              <v-card-title class="text-h6">Import from Blackboard</v-card-title>
-              <v-card-text>
-                <!-- -- Start AI Code -- -->
-                <!-- # AI-generated code -->
-                <v-file-input accept=".json" label="blackboard_data.json" density="compact"
-                              prepend-icon="mdi-upload"
-                              @update:model-value="v => importJson(Array.isArray(v) ? v[0] : v)"></v-file-input>
-                <div v-if="importMsg" class="text-body-2">{{ importMsg }}</div>
-                <!-- -- End AI Code -- -->
-              </v-card-text>
-            </v-card>
+          <h2>Import from Blackboard</h2>
+          <!-- -- Start AI Code -- -->
+          <!-- # AI-generated code -->
+          <v-file-input accept=".json" label="blackboard_data.json"
+                        @update:model-value="v => importJson(Array.isArray(v) ? v[0] : v)"></v-file-input>
+          <p v-if="importMsg">{{ importMsg }}</p>
+          <!-- -- End AI Code -- -->
 
-            <v-card>
-              <v-card-title class="text-h6">Shared courses</v-card-title>
-              <v-list density="compact">
-                <v-list-item v-if="!courses.length" title="No shared courses yet"></v-list-item>
-                <v-list-item v-for="c in courses" :key="c.id" :title="c.name"
-                             :subtitle="c.instructor || ''"></v-list-item>
-              </v-list>
-            </v-card>
-          </v-col>
-        </v-row>
+          <h2>Shared courses</h2>
+          <p v-if="!courses.length">No shared courses yet.</p>
+          <v-list>
+            <v-list-item v-for="c in courses" :key="c.id" :title="c.name"
+                         :subtitle="c.instructor || ''"></v-list-item>
+          </v-list>
+        </div>
       </v-container>
     </v-main>
   </v-app>
 </div>
 
-<!-- Libraries (Vue and Vuetify) -->
 <script src="https://cdn.jsdelivr.net/npm/vue@3.4.38/dist/vue.global.prod.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vuetify@3.6.14/dist/vuetify.min.js"></script>
+
 <script type="module">
-  // Firebase modules (same style as the lectures)
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
     getAuth, onAuthStateChanged, signInWithEmailAndPassword,
@@ -168,7 +95,7 @@
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
     getFirestore, collection, query, where, onSnapshot, addDoc,
-    updateDoc, deleteDoc, doc, serverTimestamp
+    updateDoc, deleteDoc, doc
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   // Paste the config from Firebase console > Project settings > Your apps.
@@ -190,21 +117,11 @@
   // # AI-generated code
   const vuetify = Vuetify.createVuetify();
 
-  const STATUSES = ["Not started", "In progress", "Submitted", "Graded"];
-  const isDone = (a) => a.status === "Submitted" || a.status === "Graded";
-
   // Turn "12/14/26" from the Blackboard script into "2026-12-14"
   function toIsoDate(s) {
     const m = /^(\d{1,2})\/(\d{1,2})\/(\d{2})$/.exec(s || "");
     if (!m) return "";
     return `20${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
-  }
-
-  // Map the scraper's status words onto the app's statuses
-  function toAppStatus(s) {
-    if (s === "Graded" || s === "Submitted") return s;
-    if (s === "Draft saved") return "In progress";
-    return "Not started";
   }
   // -- End AI Code --
 
@@ -220,37 +137,37 @@
 
       const assignments = ref([]);   // private to the logged-in user
       const courses = ref([]);       // shared with every signed-in user
+      const statuses = ["Not started", "In progress", "Submitted", "Graded"];
       // -- Start AI Code --
       // # AI-generated code
-      const showCompleted = ref(false);
       const form = ref(emptyForm());
       const editingId = ref(null);
       const importMsg = ref("");
-      // -- End AI Code --
-      const statuses = STATUSES;
 
-      // -- Start AI Code --
-      // # AI-generated code
       function emptyForm() {
         return { name: "", course: null, due: "", status: "Not started" };
       }
       // -- End AI Code --
 
+      // -- Start AI Code --
+      // # AI-generated code
       let unsubAssignments = null;
       let unsubCourses = null;
+      // -- End AI Code --
 
-      // Runs on load and whenever someone logs in or out
       onAuthStateChanged(auth, (u) => {
         user.value = u;
         authReady.value = true;
+        // -- Start AI Code --
+        // # AI-generated code
         if (unsubAssignments) unsubAssignments();
         if (unsubCourses) unsubCourses();
+        // -- End AI Code --
         if (u) {
           unsubAssignments = onSnapshot(
             query(collection(db, "assignments"), where("ownerId", "==", u.uid)),
-            (snap) => {
-              assignments.value = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            });
+            (snap) => { assignments.value = snap.docs.map((d) => ({ id: d.id, ...d.data() })); }
+          );
           unsubCourses = onSnapshot(collection(db, "courses"), (snap) => {
             courses.value = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
           });
@@ -261,15 +178,6 @@
       });
 
       const courseNames = computed(() => courses.value.map((c) => c.name));
-
-      // -- Start AI Code --
-      // # AI-generated code
-      const visibleAssignments = computed(() =>
-        assignments.value
-          .filter((a) => showCompleted.value || !isDone(a))
-          .sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"))
-      );
-      // -- End AI Code --
 
       // -- Start AI Code --
       // # AI-generated code
@@ -292,6 +200,8 @@
 
       function logout() { signOut(auth); }
 
+      // -- Start AI Code --
+      // # AI-generated code
       async function saveAssignment() {
         const data = {
           name: form.value.name,
@@ -307,6 +217,7 @@
         }
         resetForm();
       }
+      // -- End AI Code --
 
       // -- Start AI Code --
       // # AI-generated code
@@ -319,12 +230,6 @@
         form.value = emptyForm();
         editingId.value = null;
       }
-
-      async function toggleDone(a) {
-        await updateDoc(doc(db, "assignments", a.id), {
-          status: isDone(a) ? "In progress" : "Submitted"
-        });
-      }
       // -- End AI Code --
 
       async function removeAssignment(a) {
@@ -333,38 +238,27 @@
 
       // -- Start AI Code --
       // # AI-generated code
-      // Reads the blackboard_data.json the Python script creates
       async function importJson(file) {
         if (!file) return;
         const data = JSON.parse(await file.text());
-        const existing = new Set(assignments.value.map((a) => `${a.name}|${a.course}|${a.due}`));
-        let added = 0;
         for (const item of data.assignments || []) {
-          const due = toIsoDate(item.due_date);
-          const key = `${item.assignment_name}|${item.course_name}|${due}`;
-          if (existing.has(key)) continue;
           await addDoc(collection(db, "assignments"), {
             name: item.assignment_name,
             course: item.course_name,
-            due,
-            status: toAppStatus(item.status),
-            ownerId: user.value.uid,
-            source: "blackboard_import",
-            updatedAt: serverTimestamp()
+            due: toIsoDate(item.due_date),
+            status: "Not started",
+            ownerId: user.value.uid
           });
-          existing.add(key);
-          added++;
         }
-        importMsg.value = `Imported ${added} new assignment(s).`;
+        importMsg.value = `Imported ${(data.assignments || []).length} assignment(s).`;
       }
       // -- End AI Code --
 
       return {
         user, authReady, isSignup, email, password, authError, busy,
-        assignments, courses, courseNames, visibleAssignments, showCompleted,
-        form, editingId, statuses, importMsg, isDone,
+        assignments, courses, courseNames, statuses, form, editingId, importMsg,
         submitAuth, logout, saveAssignment, editAssignment, resetForm,
-        toggleDone, removeAssignment, importJson
+        removeAssignment, importJson
       };
     }
   }).use(vuetify).mount("#app");
