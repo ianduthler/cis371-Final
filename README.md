@@ -1,19 +1,16 @@
 # Assignment Tracker
 
-A small Vue + Vuetify app backed by Firebase Auth and Cloud Firestore. Each user sees their own assignments, plus a shared list of courses.
+This website works to collect the different assignments, quizzes, exams, etc that students typically need to remember into one website.
 
-## Setup
-1. In the Firebase console, create a project. Turn on **Authentication > Email/Password** and create a **Firestore** database.
-2. Under **Project settings > Your apps**, add a web app and copy its config into `firebaseConfig` in `index.html`.
-3. In **Firestore > Rules**, paste the contents of `firestore.rules` and publish.
-4. Add shared courses by hand in Firestore: collection `courses`, documents with `name` and `instructor` fields.
-5. Under **Authentication > Settings > Authorized domains**, add your GitHub Pages domain (for example `yourname.github.io`).
+## How is this any different?
 
-## Run locally
-Open `index.html` in a browser or serve the folder with any static server.
+This website also incorporates AI, allowing users to run a script that pulls the necessary information off of BlackBoard to plug into the site.
 
-## Deploy
-Push this folder to a GitHub repo, then enable **Settings > Pages** on the `main` branch.
+## How does that work?
 
-## Importing Blackboard data
-After running `blackboard_scraper.py`, use the "Import from Blackboard" box to load `blackboard_data.json`. Assignments already in the list are skipped.
+The user will run the python script, and need to put in there username/password once:
+**export BLACKBOARD_USERNAME='your_username'**
+**export BLACKBOARD_PASSWORD='your_password'**
+
+The program will then use a free library called Selenium to access Blackboard, and navigate through the pages to pull assignment info.
+After that is done, it will save the information to a file that can then be imported into the website to automatically track assignment detais.
